@@ -35,10 +35,16 @@ exo-php-rebuild
 * `exo-self-migrate`: Apply migration to update current installation for newer version of exolnet-macos-toolbox or Homebrew.
 * `exo-self-test`: Run tests on exolnet-macos-toolbox.
 * `exo-self-update`: Update exolnet-macos-toolbox to the latest version.
-* `exo-software-install`: Install selected software. Can be run to fix broken installation.
+* `exo-software-install`: Install selected software. Can be run to fix broken installation. Applications managed by Mosyle are not installed (see [Applications managed by Mosyle](#applications-managed-by-mosyle)).
 * `exo-software-select`: Select which software to install. Preferences are saved locally.
 * `exo-touchid-configure`: Enabled touch id support for sudo.
 * `exo-xcode-update`: Trigger a CommandLineTools update and install the latest version (if any).
+
+## Applications managed by Mosyle
+
+Applications available in Mosyle (automatic deployment or Self-Service) are not offered by `exo-software-select` and `exo-software-install`. Install them from Mosyle Self-Service. If an application is missing from both the toolbox and Mosyle, ask the IT department.
+
+When an application is handed over to Mosyle, a migration removes it from the saved preferences and stops Homebrew from managing it (its `Caskroom` entry is removed) so that Mosyle can manage it instead. The application itself is not uninstalled.
 
 ## Caveats
 
