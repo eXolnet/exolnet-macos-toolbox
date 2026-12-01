@@ -48,5 +48,4 @@ pip-completion,pip-completion,off
 rails-completion,rails-completion,off
 rake-completion,rake-completion,off
 ruby-completion,ruby-completion,off
-vagrant-completion,vagrant-completion,off
 yarn-completion,yarn-completion,on
