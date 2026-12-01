@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+function vagrant_completion_remove_preference()
+{
+    remove_stored_preference_key bash vagrant-completion
+}
+
+e_header "Uninstalling vagrant-completion"
+brew_is_installed vagrant-completion && brew_uninstall vagrant-completion
+safe_execute "vagrant_completion_remove_preference" "Removed vagrant-completion preference" "Failed to remove vagrant-completion preference"
