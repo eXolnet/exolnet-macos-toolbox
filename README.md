@@ -35,10 +35,77 @@ exo-php-rebuild
 * `exo-self-migrate`: Apply migration to update current installation for newer version of exolnet-macos-toolbox or Homebrew.
 * `exo-self-test`: Run tests on exolnet-macos-toolbox.
 * `exo-self-update`: Update exolnet-macos-toolbox to the latest version.
-* `exo-software-install`: Install selected software. Can be run to fix broken installation.
+* `exo-software-install`: Install selected software. Can be run to fix broken installation. Applications managed by Mosyle are not installed (see [Applications managed by Mosyle](#applications-managed-by-mosyle)).
 * `exo-software-select`: Select which software to install. Preferences are saved locally.
 * `exo-touchid-configure`: Enabled touch id support for sudo.
 * `exo-xcode-update`: Trigger a CommandLineTools update and install the latest version (if any).
+
+## Applications managed by Mosyle
+
+The following applications are installed and updated by Mosyle (automatic deployment or Self-Service) and are no longer offered by `exo-software-select` and `exo-software-install`. Install them from Mosyle Self-Service.
+
+| Former Homebrew cask | Mosyle application |
+| --- | --- |
+| `1password` | 1Password 8 |
+| `3cx-exolnet` | 3CX Desktop |
+| `adobe-acrobat-reader` | Adobe Acrobat Reader |
+| `adobe-creative-cloud` | Adobe Creative Cloud |
+| `airserver` | AirServer |
+| `alfred` | Alfred |
+| `android-studio` | Android Studio |
+| — | Antidote |
+| `balenaetcher` | balenaEtcher |
+| `bitwarden` | Bitwarden |
+| `canon-printer-driver`, `canon-scanner-driver` | Printers and scanners |
+| `coconutbattery` | CoconutBattery |
+| `discord` | Discord |
+| `docker` | Docker |
+| `figma` | Figma |
+| `firefox` | Firefox |
+| `forticlient-offline` | FortiClient VPN |
+| `github` | GitHub Desktop |
+| `google-chrome` | Google Chrome |
+| `google-drive` | Google Drive for desktop |
+| `grandperspective` | GrandPerspective |
+| `handbrake` | HandBrake |
+| `iina` | IINA |
+| `imageoptim` | ImageOptim |
+| `insomnia` | Insomnia |
+| `jetbrains-toolbox` | JetBrains Toolbox |
+| `kap` | Kap |
+| `keepassxc` | KeePassXC |
+| `microsoft-office` | Microsoft Word, Excel, PowerPoint, Outlook, OneNote and OneDrive |
+| `microsoft-remote-desktop` | Windows App |
+| `microsoft-teams` | Microsoft Teams (Work or School) |
+| `monitorcontrol` | MonitorControl |
+| `mysqlworkbench` | MySQL Workbench |
+| `opera` | Opera |
+| `phpstorm` | PhpStorm |
+| `poedit` | Poedit |
+| `postman` | Postman |
+| `pycharm` | PyCharm |
+| `rectangle` | Rectangle |
+| `rubymine` | RubyMine |
+| `sequel-ace` | Sequel Ace |
+| `sketch` | Sketch |
+| `slack` | Slack |
+| `sourcetree` | Sourcetree |
+| `spotify` | Spotify |
+| `steam` | Steam |
+| `sublime-merge` | Sublime Merge |
+| `sublime-text` | Sublime Text 4 |
+| `suspicious-package` | Suspicious Package |
+| `tableplus` | TablePlus |
+| `teamviewer` | TeamViewer |
+| `virtualbox` | Virtual Box |
+| `visual-studio-code` | Visual Studio Code |
+| `vlc` | VLC |
+| `wireshark` | Wireshark |
+| `zoom` | Zoom Client for Meetings |
+
+On Macs where these applications were already installed by the toolbox, `exo-self-migrate` removes them from the saved preferences and stops Homebrew from managing them (their `Caskroom` entry is removed) so that Mosyle can manage them instead. The applications themselves are not uninstalled.
+
+The following applications are no longer offered by the toolbox and are not managed by Mosyle: `betterzip`, `caffeine`, `openemu`, `raycast`, `skype` and `vagrant`. Install them manually if needed. Existing installations are left untouched.
 
 ## Caveats
 

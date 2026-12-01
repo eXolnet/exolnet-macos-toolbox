@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+
+# Applications now installed and managed by Mosyle. Homebrew stops managing
+# them, but the applications themselves are left installed.
+MOSYLE_APPLICATIONS=(
+    1password
+    3cx-exolnet
+    adobe-acrobat-reader
+    adobe-creative-cloud
+    airserver
+    alfred
+    android-studio
+    balenaetcher
+    bitwarden
+    canon-printer-driver
+    canon-scanner-driver
+    coconutbattery
+    discord
+    docker
+    figma
+    firefox
+    forticlient-offline
+    github
+    google-chrome
+    google-drive
+    grandperspective
+    handbrake
+    iina
+    imageoptim
+    insomnia
+    jetbrains-toolbox
+    kap
+    keepassxc
+    microsoft-office
+    microsoft-remote-desktop
+    microsoft-teams
+    monitorcontrol
+    mysqlworkbench
+    opera
+    phpstorm
+    poedit
+    postman
+    pycharm
+    rectangle
+    rubymine
+    sequel-ace
+    sketch
+    slack
+    sourcetree
+    spotify
+    steam
+    sublime-merge
+    sublime-text
+    suspicious-package
+    tableplus
+    teamviewer
+    virtualbox
+    visual-studio-code
+    vlc
+    wireshark
+    zoom
+)
+
+# Applications no longer offered by the toolbox. Homebrew keeps managing them
+# if they are already installed.
+DROPPED_APPLICATIONS=(
+    betterzip
+    caffeine
+    openemu
+    raycast
+    skype
+    vagrant
+)
+
+function applications_remove_preferences()
+{
+    local application
+
+    for application in "${MOSYLE_APPLICATIONS[@]}" "${DROPPED_APPLICATIONS[@]}"; do
+        remove_stored_preference_key applications "$application"
+    done
+}
+
+e_header "Removing applications from preferences"
+safe_execute "applications_remove_preferences" "Removed applications preferences" "Failed to remove applications preferences"
+
+e_header "Handing over applications to Mosyle"
+for application in "${MOSYLE_APPLICATIONS[@]}"; do
+    caskroom="$HOMEBREW_PREFIX/Caskroom/$application"
+
+    if [[ -d "$caskroom" ]]; then
+        safe_execute "rm -rf $caskroom" "Homebrew no longer manages $application" "Failed to stop Homebrew from managing $application"
+    fi
+done
