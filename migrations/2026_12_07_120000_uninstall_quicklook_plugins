@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+
+# The qlcolorcode and qlstephen casks are disabled in Homebrew and macOS no
+# longer loads .qlgenerator Quick Look plugins, so they are removed entirely.
+QUICKLOOK_PLUGINS=(
+    qlcolorcode
+    qlstephen
+)
+
+function quicklook_plugins_remove_preferences()
+{
+    local plugin
+
+    for plugin in "${QUICKLOOK_PLUGINS[@]}"; do
+        remove_stored_preference_key applications "$plugin"
+    done
+}
+
+e_header "Uninstalling Quick Look plugins"
+for plugin in "${QUICKLOOK_PLUGINS[@]}"; do
+    if [[ -d "$HOMEBREW_PREFIX/Caskroom/$plugin" ]]; then
+        HOMEBREW_COLOR=1 safe_execute "brew uninstall --cask --force $plugin" "Uninstalled $plugin" "Failed to uninstall $plugin"
+    fi
+done
+
+for generator in QLColorCode QLStephen; do
+    generator_path="$HOME/Library/QuickLook/$generator.qlgenerator"
+
+    if [[ -e "$generator_path" ]]; then
+        safe_execute "rm -rf $generator_path" "Removed $generator_path" "Failed to remove $generator_path"
+    fi
+done
+
+safe_execute "quicklook_plugins_remove_preferences" "Removed Quick Look plugins preferences" "Failed to remove Quick Look plugins preferences"
