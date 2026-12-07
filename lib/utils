@@ -288,13 +288,6 @@ function waiting_for()
     echo -e "\r$INDENT \033[1;32m✔\033[0m "
 }
 
-function clear_extended_attributes()
-{
-    local file=$1
-
-    xattr -cr "$file"
-}
-
 function toolbox_reload()
 {
     unset TOOLBOX_LIB_INCLUDED
