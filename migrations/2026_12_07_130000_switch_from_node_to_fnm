@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+# Node is now installed with fnm so that each project can use its own node
+# version (.node-version, .nvmrc or package.json engines).
+
+# Read preferences
+DEVELOPMENT_PREFERENCES=$(read_preferences development)
+
+if [[ " ${DEVELOPMENT_PREFERENCES[@]} " =~ " node " ]]; then
+    e_header "Switching from node@22 to fnm"
+    [ -L "$HOMEBREW_PREFIX/bin/yarn" ] && remove_file "$HOMEBREW_PREFIX/bin/yarn"
+    [ -L "$HOMEBREW_PREFIX/bin/yarnpkg" ] && remove_file "$HOMEBREW_PREFIX/bin/yarnpkg"
+    brew_is_installed node && brew_unlink node
+    brew_is_installed node@22 && brew_uninstall node@22
+    node_setup
+    node_setup_all_versions
+
+    e_header "Caveats"
+    e_arrow "Open a new terminal (or reload your shell profile) to load fnm"
+fi

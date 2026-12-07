@@ -241,19 +241,13 @@ if [[ "${DEVELOPMENT_PREFERENCES[@]}" =~ "php" ]]; then
 fi
 
 if [[ " ${DEVELOPMENT_PREFERENCES[@]} " =~ " node " ]]; then
-    e_header "Installing and configuring node"
+    e_header "Installing and configuring node with fnm"
     brew_is_installed node && brew_unlink node
-    brew_install node@22
-    brew_link_force node@22
+    brew_is_installed node@22 && brew_uninstall node@22
+    node_setup
 
     if [[ ! -z "$EXO_SOFTWARE_INSTALL" ]]; then
-        safe_execute "corepack_enable_yarn" "Enabled yarn" "Failed to enable yarn"
-        safe_execute "corepack_prepare_yarn_stable" "Prepared and activated yarn stable" "Failed to prepare and activate yarn stable"
-        safe_execute "yarn_enable_global_cache" "Enabled yarn global cache" "Failed to enable yarn global cache"
-        npm_global_install bower
-        npm_global_install gulp-cli
-        npm_global_install grunt-cli
-        npm_global_install dotenv-cli
+        node_setup_all_versions
     fi
 fi
 

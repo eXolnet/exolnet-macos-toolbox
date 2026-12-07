@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# Node versions installed with fnm, the first one being used by default
+NODE_VERSIONS=(22 26)
+NODE_DEFAULT_VERSION=22
+
 function npm_global_install()
 {
     local package=$@
@@ -16,10 +20,109 @@ function corepack_enable_yarn()
 
 function corepack_prepare_yarn_stable()
 {
-    corepack prepare yarn@3 --activate
+    corepack prepare yarn@4 --activate
 }
 
 function yarn_enable_global_cache()
 {
     yarn config set enableGlobalCache true --home
+}
+
+function fnm_shell_profile()
+{
+    case "${SHELL}" in
+        */zsh*)
+            echo "$HOME/.zshrc"
+            ;;
+        *)
+            echo "$HOME/.bash_profile"
+            ;;
+    esac
+}
+
+function fnm_add_shell_init()
+{
+    local shell_profile shell_name
+
+    shell_profile=$(fnm_shell_profile)
+    shell_name=$(basename "$shell_profile" | sed -e 's/^\.//' -e 's/rc$//' -e 's/_profile$//')
+
+    [[ -e "$shell_profile" ]] || touch "$shell_profile"
+
+    if ! grep -q "# EXOLNET-MACOS-TOOLBOX FNM BEGIN" "$shell_profile"; then
+cat >> "$shell_profile" <<EOL
+# EXOLNET-MACOS-TOOLBOX FNM BEGIN
+# Select the node version of each project (.node-version, .nvmrc or package.json engines)
+eval "\$(fnm env --use-on-cd --version-file-strategy=recursive --resolve-engines --shell ${shell_name})"
+# EXOLNET-MACOS-TOOLBOX FNM END
+EOL
+    fi
+}
+
+# Must not be called through safe_execute, it changes the current shell environment
+function fnm_load_env()
+{
+    eval "$(fnm env --shell bash)"
+
+    e_success "Loaded fnm environment"
+}
+
+function fnm_install_versions()
+{
+    local version
+
+    for version in "${NODE_VERSIONS[@]}"; do
+        fnm install "$version" || return 1
+    done
+
+    fnm default "$NODE_DEFAULT_VERSION"
+}
+
+# Must not be called through safe_execute, it changes the current shell environment
+function fnm_use()
+{
+    local version=$1
+
+    if fnm use --log-level=quiet "$version"; then
+        e_success "Using node $version"
+    else
+        e_error "Failed to use node $version"
+        return 1
+    fi
+}
+
+function node_setup_version()
+{
+    local version=$1
+
+    fnm_use "$version" || return 1
+
+    # Corepack is no longer shipped with node since v25
+    if ! command -v corepack &> /dev/null; then
+        npm_global_install corepack
+    fi
+
+    safe_execute "corepack_enable_yarn" "Enabled yarn" "Failed to enable yarn"
+    safe_execute "corepack_prepare_yarn_stable" "Prepared and activated yarn stable" "Failed to prepare and activate yarn stable"
+    safe_execute "yarn_enable_global_cache" "Enabled yarn global cache" "Failed to enable yarn global cache"
+    npm_global_install dotenv-cli
+}
+
+function node_setup()
+{
+    brew_install fnm
+    safe_execute "fnm_add_shell_init" "Added fnm initialization to $(fnm_shell_profile)" "Failed to add fnm initialization to $(fnm_shell_profile)"
+    fnm_load_env
+    safe_execute "fnm_install_versions" "Installed node ${NODE_VERSIONS[*]} with fnm (default: $NODE_DEFAULT_VERSION)" "Failed to install node ${NODE_VERSIONS[*]} with fnm"
+}
+
+function node_setup_all_versions()
+{
+    local version
+
+    for version in "${NODE_VERSIONS[@]}"; do
+        node_setup_version "$version"
+    done
+
+    fnm_use "$NODE_DEFAULT_VERSION"
 }

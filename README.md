@@ -46,12 +46,30 @@ Applications available in Mosyle (automatic deployment or Self-Service) are not 
 
 When an application is handed over to Mosyle, a migration removes it from the saved preferences and stops Homebrew from managing it (its `Caskroom` entry is removed) so that Mosyle can manage it instead. The application itself is not uninstalled.
 
+## Node.js (fnm)
+
+Node is installed with [fnm](https://github.com/Schniz/fnm) instead of Homebrew so that each project can use its own version. Node 22 and Node 26 are installed, and Node 22 is the default outside of a project.
+
+* When you enter a directory, fnm uses the version given by `.node-version`, `.nvmrc` or `engines.node` in `package.json`, also from a parent directory.
+* To install another version, run `fnm install <version>`. Node 25 and later no longer ship Corepack: run `npm install -g corepack` and `corepack enable yarn` in that version to use Yarn.
+* To change the default version, run `fnm default <version>`.
+
+fnm is loaded by a block between `# EXOLNET-MACOS-TOOLBOX FNM BEGIN` and `# EXOLNET-MACOS-TOOLBOX FNM END` in `~/.zshrc` (zsh) or `~/.bash_profile` (bash).
+
+To go back to Node installed with Homebrew:
+
+1. Note the directory of the installed versions with `echo $FNM_DIR`.
+2. Remove the fnm block from your shell profile and open a new terminal.
+3. Run `brew uninstall fnm` and delete the directory noted at step 1.
+4. Run `brew install node@22 && brew link --force node@22`, then `corepack enable yarn`.
+
 ## Caveats
 
 * Before running, make sure to run `brew update && brew upgrade` if you already have Homebrew installed
   * If you have exolnet-macos-toolbox installed, use `exo-brew-update` instead
 * Before installing (first run only), make sure to remove the following package manually:
   * Apache, Mysql, Node or PHP if not installed with Homebrew
+  * Node version managers not installed by the toolbox (nvm, volta, etc.)
 
 ## Contributing
 
