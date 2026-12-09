@@ -29,6 +29,7 @@ exo-php-rebuild
 ## Commands
 
 * `exo-brew-update`: Update all Homebrew formulae to the latest version, while taking care of properly reinstalling/configuring apache and php when required.
+* `exo-node-rebuild`: Reinstall fnm and the node versions installed by the toolbox, with corepack, yarn and the base global packages. Use this script to repair node.
 * `exo-php-extension`: List enabled or toggle php extension for the current php version.
 * `exo-php-initialize`: Initialize php version for the current directory and configure the apache php version for the given slug.
 * `exo-php-rebuild`: Reinstall all php formulae, recompile all php extensions and reconfigure apache. Use this script to repair your development environment if your php and/or apache stop working. Should also be run after updating Homebrew.
@@ -53,6 +54,7 @@ Node is installed with [fnm](https://github.com/Schniz/fnm) instead of Homebrew 
 * When you enter a directory, fnm uses the version given by `.node-version`, `.nvmrc` or `engines.node` in `package.json`, also from a parent directory.
 * To install another version, run `fnm install <version>`. Node 25 and later no longer ship Corepack: run `npm install -g corepack` and `corepack enable yarn` in that version to use Yarn.
 * To change the default version, run `fnm default <version>`.
+* To repair node, corepack, yarn or the global packages, run `exo-node-rebuild`.
 
 fnm is loaded by a block between `# EXOLNET-MACOS-TOOLBOX FNM BEGIN` and `# EXOLNET-MACOS-TOOLBOX FNM END` in `~/.zshrc` (zsh) or `~/.bash_profile` (bash).
 

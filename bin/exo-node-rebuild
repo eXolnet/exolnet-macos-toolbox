@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+
+#
+# Script setup
+#
+
+# Define toolbox directory if not set
+if [[ -z "$TOOLBOX" ]]; then
+    TOOLBOX="$HOME/.exolnet/toolbox"
+fi
+
+# Check if toolbox directory exists
+if [[ ! -d "$TOOLBOX" ]]; then
+    echo "Directory ~/.exolnet does not exists, exiting ..."
+    exit 1
+fi
+
+# Source helpers
+. "$TOOLBOX/lib/include"
+
+#
+# Script checks
+#
+
+# Check if homebrew shell environment variables are defined
+if [[ -z "$HOMEBREW_PREFIX" ]]; then
+    echo
+    echo "Homebrew environment variables are missing."
+    echo "They must be present in your shell profile in order for this script to run."
+    exit 1
+fi
+
+# Check if command was ran as root.
+if [[ $(id -u) -eq 0 ]]; then
+    echo
+    echo "The command \"$(basename "$0")\" should not be executed as root or via sudo directly."
+    echo "When a command requires root access, you will be prompted for a password as needed."
+    exit 1
+fi
+
+#
+# Script execution
+#
+# Script execution
+#
+
+# Read preferences
+DEVELOPMENT_PREFERENCES=$(read_preferences development)
+
+if [[ ! " ${DEVELOPMENT_PREFERENCES[@]} " =~ " node " ]]; then
+    echo
+    echo "Node is not selected in your development preferences."
+    echo "Run \"exo-software-select\" to select it."
+    exit 1
+fi
+
+e_header "Installing and configuring node with fnm"
+brew_is_installed node && brew_unlink node
+brew_is_installed node@22 && brew_uninstall node@22
+node_setup
+
+e_header "Installing corepack, yarn and global packages"
+node_setup_all_versions
+
+# Skip the footer when called from another toolbox script
+if [[ -z "$TOOLBOX_NO_HEADER" ]]; then
+    e_header "All done!"
+fi

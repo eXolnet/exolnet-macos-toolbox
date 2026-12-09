@@ -241,14 +241,7 @@ if [[ "${DEVELOPMENT_PREFERENCES[@]}" =~ "php" ]]; then
 fi
 
 if [[ " ${DEVELOPMENT_PREFERENCES[@]} " =~ " node " ]]; then
-    e_header "Installing and configuring node with fnm"
-    brew_is_installed node && brew_unlink node
-    brew_is_installed node@22 && brew_uninstall node@22
-    node_setup
-
-    if [[ ! -z "$EXO_SOFTWARE_INSTALL" ]]; then
-        node_setup_all_versions
-    fi
+    TOOLBOX_NO_HEADER=1 exo-node-rebuild
 fi
 
 # Display if backups were made
