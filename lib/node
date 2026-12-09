@@ -62,6 +62,11 @@ EOL
 # Must not be called through safe_execute, it changes the current shell environment
 function fnm_load_env()
 {
+    # Corepack is set up by node_setup_version: fnm must not try to enable it
+    # on install, as it fails for node 25 and later which no longer ship it.
+    # This also overrides FNM_COREPACK_ENABLED inherited from the user's shell.
+    export FNM_COREPACK_ENABLED=false
+
     eval "$(fnm env --shell bash)"
 
     e_success "Loaded fnm environment"
